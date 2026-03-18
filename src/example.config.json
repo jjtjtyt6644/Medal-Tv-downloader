@@ -1,0 +1,9 @@
+{
+  "username": "your_medal_username",
+  "cacheFile": "",
+  "cookies": [],
+  "maxClips": -1,
+  "sortDirection": "",
+  "downloadFolder": "downloads",
+  "titleFormat": "{date}_{title}"
+}
