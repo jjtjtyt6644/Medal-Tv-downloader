@@ -1,47 +1,44 @@
-# 🎥 Medal.tv Bulk Downloader
+# Medal.tv Bulk Downloader
 
-**Medal.tv Bulk Downloader** is a simple and powerful Python tool designed to help you download all your video clips from Medal.tv in bulk. Whether you're looking to back up your memories or organize your content, this tool makes it easy!
-
----
-
-## ✨ Features
-
-- **Bulk Download**: Fetch and download all your clips as `.mp4` files in one go.
-- **Automatic Naming**: Files are named based on the upload date and title, so your clips stay organized.
-- **Batch Processing**: Handles large numbers of clips by processing them in manageable batches.
+A Python tool to download all your Medal.tv clips in bulk — organized, deduplicated, and ready to go.
 
 ---
 
-## 🛠️ Getting Started
+## Features
 
-### 1. Clone the Repository
+- Downloads all your clips as `.mp4` files in one run
+- Automatic file naming by upload date and title
+- Skips already-downloaded clips using a local cache
+- Batch processing with polite rate limiting
+- Customizable title format and output directory
 
-Start by cloning the repository to your local machine:
+---
+
+## Requirements
+
+- Python 3.10+
+- No external packages required
+
+---
+
+## Getting Started
+
+### 1. Clone the repository
 
 ```bash
-git clone https://github.com/Dave-Swagten/Medal.tv-Bulk-Downloader.git
-cd Medal.tv-Bulk-Downloader/src
+git clone https://github.com/jjtjtyt6644/Medal-Tv-downloader.git
+cd Medal-Tv-downloader
 ```
 
----
+### 2. Set up configuration
 
-## ⚙️ Configuration
-
-Before you can start downloading your clips, you'll need to set up the `config.json` file with your Medal.tv username and cookies.
-
-### 1. Rename the Configuration File
-
-Rename the example configuration file:
+Copy the example config:
 
 ```bash
 cp src/example.config.json src/config.json
 ```
 
-### 2. Set up your username and Cookies
-
-#### 🆔 Configuring your username
-
-Open `config.json` in a text editor and simply add your username like this:
+Open `config.json` and set your username:
 
 ```json
 {
@@ -49,17 +46,14 @@ Open `config.json` in a text editor and simply add your username like this:
 }
 ```
 
-#### 🍪 Exporting Your Cookies
+### 3. Export your cookies
 
-To get your cookies:
+The downloader needs your browser cookies to authenticate with Medal.tv.
 
-1. Install a browser add-on like [Cookie-Editor](https://cookie-editor.com/).
-2. Go to [Medal.tv](https://medal.tv/) and make sure you are logged in.
-3. Open the Cookie-Editor and export your cookies in JSON format.
-
-### 3. Update `config.json`
-
-Once you have your username and cookies, open `config.json` in a text editor and update it like the example:
+1. Install [Cookie-Editor](https://cookie-editor.com/) for your browser
+2. Visit [medal.tv](https://medal.tv) and make sure you're logged in
+3. Open Cookie-Editor and export your cookies as JSON
+4. Paste the result into `config.json`:
 
 ```json
 {
@@ -67,82 +61,79 @@ Once you have your username and cookies, open `config.json` in a text editor and
   "cookies": [
     {
       "domain": ".medal.tv",
-      "expirationDate": 1695555555,
-      "hostOnly": false,
-      "httpOnly": true,
       "name": "cookie_name",
-      "path": "/",
-      "sameSite": "Lax",
+      "value": "cookie_value",
+      "httpOnly": true,
       "secure": true,
+      "sameSite": "Lax",
+      "path": "/",
+      "hostOnly": false,
       "session": false,
       "storeId": null,
-      "value": "cookie_value",
       "id": 1
     }
-    // More cookies here, make sure to include all the exported cookies provided by your browser.
   ]
 }
 ```
 
-If you would like to use a cacheFile to record what has been downloaded between runs, update `cacheFile` to i.e `downloads/downloads.txt`
-
-If you would like customize the titles for the saved videos, update `titleFormat`. there are reserved variables of {date} and {title} which eval to the dates and titles fo the videos everything else is taken verbatim
+> Include **all** cookies exported by Cookie-Editor — don't trim the list.
 
 ---
 
-## 🚀 How to Use
+## Configuration Options
 
-Once everything is set up, you're ready to start downloading your clips!
+| Key          | Description                                               | Example                      |
+|--------------|-----------------------------------------------------------|------------------------------|
+| `username`   | Your Medal.tv username                                    | `"user123"`                  |
+| `cookies`    | Exported browser cookies array                            | see above                    |
+| `cacheFile`  | Path to track downloaded clips across runs                | `"downloads/downloads.txt"`  |
+| `titleFormat`| Filename template — use `{date}` and `{title}` as placeholders | `"{date} - {title}"`    |
 
-### Run the Script
+---
 
-To start downloading your Medal.tv videos, run:
+## Running the Downloader
 
 ```bash
 python src/main.py
 ```
 
-or
+Or using Make:
 
-`make run`
+```bash
+make run
+```
 
-The script will fetch your videos and save them to the `downloads` folder. Files are named based on their upload date and title to keep things organized.
-
----
-
-### Run via docker
-
-add the config.json to the root instead of src
-then
-`make build`
-then
-`make run-docker`
-
-## 💡 Tips & Tricks
-
-- **Edit the Script**: Feel free to tweak the script to better suit your needs or contribute to its development!
+Clips are saved to the `downloads/` folder, named by upload date and title.
 
 ---
 
-## 🔧 Troubleshooting
+## Docker
 
-- **Cookie Issues?**: Ensure that your cookies are in the correct JSON format and include all necessary data as exported by the browser.
+Add `config.json` to the project root (not `src/`), then:
 
----
-
-## 📜 License
-
-This project is licensed under the MIT License. For more details, see the [LICENSE](LICENSE) file.
-
----
-
-## 💻 Requirements
-
-- Python 3.10 (used in development)
-- No additional packages required ;P
+```bash
+make build
+make run-docker
+```
 
 ---
 
-## ❤️ Contributing
+## Troubleshooting
 
-If you have ideas for improvements or want to help with development, feel free to fork this repository and submit a pull request. Your contributions are welcome :D
+**Cookies not working?**
+Make sure you exported all cookies from Cookie-Editor while logged in to Medal.tv. Partial exports or expired sessions will cause auth failures.
+
+**Clips already downloaded being skipped?**
+That's expected — set a `cacheFile` path in `config.json` to persist this across runs. If you want to re-download everything, clear or remove the cache file.
+
+---
+
+## Contributing
+
+Fork the repo, make your changes, and open a pull request. All contributions welcome.
+
+---
+
+## License
+
+MIT — see [LICENSE](LICENSE) for details.

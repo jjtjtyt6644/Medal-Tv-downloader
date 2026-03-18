@@ -26,7 +26,7 @@ def load_config():
             return json.load(file)
     except FileNotFoundError:
         print(f"The configuration file '{config_file}' does not exist.")
-        print("Setup: https://github.com/Dave-Swagten/Medal.tv-Bulk-Downloader")
+        print("Setup:  Create a 'config.json' file in the MAIN directory of this directory.")
         exit(1)
     except json.JSONDecodeError:
         print("Error: config.json is not valid JSON format.")
@@ -99,7 +99,7 @@ def parse_config():
     if not os.path.exists(download_folder):
         os.makedirs(download_folder)
 
-    # Return exactly the same keys your original script expects
+    
     return {
         "COOKIES": cookies,
         "CONTENT_IDS": load_cache(cache_file),
